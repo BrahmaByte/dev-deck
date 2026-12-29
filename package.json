@@ -1,0 +1,115 @@
+{
+  "name": "work-deck-dev-utils",
+  "displayName": "Work Deck Dev Utils",
+  "description": "100% offline, local-first developer utility suite for VS Code — Data Converter, Visual cURL Builder, String Tools, JWT Decoder, Base64/URL Codec, Formatter & Diff, Epoch Converter, Regex Tester, Cron Explainer, Query Params, and UUID/Hasher.",
+  "version": "0.1.0",
+  "publisher": "BrahmaByte",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BrahmaByte/work-deck-dev-utils.git"
+  },
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=22.0.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Visualization"
+  ],
+  "keywords": [
+    "dev-utils",
+    "json",
+    "yaml",
+    "curl",
+    "jwt",
+    "base64",
+    "regex",
+    "cron",
+    "diff",
+    "offline",
+    "work-deck"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "devutils.open",
+        "title": "Dev Utils: Open Hub"
+      },
+      {
+        "command": "devutils.openConverter",
+        "title": "Dev Utils: Data Converter (JSON / YAML / CSV / Markdown)"
+      },
+      {
+        "command": "devutils.openCurl",
+        "title": "Dev Utils: Visual cURL Builder"
+      },
+      {
+        "command": "devutils.openString",
+        "title": "Dev Utils: String & Text Manipulation"
+      },
+      {
+        "command": "devutils.openJwt",
+        "title": "Dev Utils: JWT Decoder"
+      },
+      {
+        "command": "devutils.openCodec",
+        "title": "Dev Utils: Base64 & URL Codec"
+      },
+      {
+        "command": "devutils.openDiff",
+        "title": "Dev Utils: JSON / YAML Formatter & Diff"
+      },
+      {
+        "command": "devutils.openEpoch",
+        "title": "Dev Utils: Epoch / Timestamp & Timezone Converter"
+      },
+      {
+        "command": "devutils.openRegex",
+        "title": "Dev Utils: Regex Tester"
+      },
+      {
+        "command": "devutils.openCron",
+        "title": "Dev Utils: Cron Expression Explainer"
+      },
+      {
+        "command": "devutils.openQuery",
+        "title": "Dev Utils: URL Query Params ↔ JSON"
+      },
+      {
+        "command": "devutils.openHash",
+        "title": "Dev Utils: UUID v4 & Hasher"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts esbuild.mjs",
+    "format": "prettier --write \"src/**/*.{ts,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" esbuild.mjs",
+    "format:check": "prettier --check \"src/**/*.{ts,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" esbuild.mjs",
+    "test": "npm run build && node --test tests/unit/*.test.mjs",
+    "test:visual": "python3 tests/visual/check.py",
+    "package": "vsce package --no-dependencies",
+    "verify:vsix": "node scripts/verify-vsix.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}

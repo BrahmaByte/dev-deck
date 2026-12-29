@@ -1,0 +1,15 @@
+.git/**
+.github/**
+.vscode/**
+src/**
+tests/**
+scripts/**
+assets/screenshots/**
+node_modules/**
+esbuild.mjs
+eslint.config.mjs
+tsconfig.json
+.prettierrc
+.gitignore
+*.vsix
+*.map

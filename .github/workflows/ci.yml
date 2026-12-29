@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_call:
+    inputs:
+      run_platforms:
+        type: boolean
+        required: false
+        default: false
+
+jobs:
+  validate-linux:
+    name: Validate (Linux x64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright & Chromium
+        run: |
+          python3 -m pip install playwright pillow
+          python3 -m playwright install --with-deps chromium
+      - name: Run Playwright visual & interaction checks
+        run: npm run test:visual
+      - run: npm run package
+      - run: npm run verify:vsix
+
+  validate-platforms:
+    name: Validate (${{ matrix.label }})
+    if: ${{ inputs.run_platforms == true }}
+    needs: validate-linux
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: Windows x64
+            os: windows-latest
+          - label: macOS Intel
+            os: macos-13
+          - label: macOS Apple Silicon
+            os: macos-14
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run package
+      - run: npm run verify:vsix
