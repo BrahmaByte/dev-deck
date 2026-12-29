@@ -31,7 +31,7 @@ export function buildWebviewHtml(options: WebviewHtmlOptions): string {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="${csp};" />
-  <title>Work Deck Dev Utils</title>
+  <title>Dev Deck</title>
   <style nonce="${nonce}">${options.stylesCss}</style>
 </head>
 <body>

@@ -94,13 +94,13 @@ function renderApp(): void {
   clearCurrentToolFn = null;
 
   // Left Navigation Rail
-  const nav = el('nav', { class: 'nav-rail', 'aria-label': 'Dev Utils Navigation' });
+  const nav = el('nav', { class: 'nav-rail', 'aria-label': 'Dev Deck Navigation' });
   nav.append(
     el(
       'div',
       { class: 'brand' },
       svgIcon('icon-hub'),
-      el('span', { class: 'brand-title' }, 'Dev Utils'),
+      el('span', { class: 'brand-title' }, 'Dev Deck'),
       el('span', { class: 'brand-badge' }, 'Offline')
     )
   );
@@ -174,7 +174,7 @@ function renderApp(): void {
     el(
       'div',
       {},
-      el('h1', { class: 'top-title' }, meta ? meta.name : 'Work Deck Dev Utils'),
+      el('h1', { class: 'top-title' }, meta ? meta.name : 'Dev Deck'),
       el(
         'p',
         { class: 'top-subtitle' },

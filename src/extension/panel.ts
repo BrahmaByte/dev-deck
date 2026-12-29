@@ -67,8 +67,8 @@ export class DevUtilsPanel {
     }
 
     const panel = vscode.window.createWebviewPanel(
-      'workDeckDevUtils',
-      'Work Deck Dev Utils',
+      'devDeck',
+      'Dev Deck',
       vscode.ViewColumn.Active,
       {
         enableScripts: true,

@@ -12,7 +12,7 @@ assert.equal(tag, `v${manifest.version}`, 'Release tag must match package versio
 assert.equal(lock.version, manifest.version, 'Lockfile version must match');
 assert.equal(lock.packages[''].version, manifest.version, 'Root lock version must match');
 assert.equal(manifest.publisher, 'BrahmaByte');
-assert.equal(manifest.name, 'work-deck-dev-utils');
+assert.equal(manifest.name, 'dev-deck');
 
 const notes = readFileSync(`releases/${manifest.version}.txt`, 'utf8');
 assert.ok(notes.trim().length > 50, 'Release notes are required');

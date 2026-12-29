@@ -66,10 +66,10 @@ jobs:
         run: |
           node scripts/verify-release.mjs "$RELEASE_TAG"
           npm run build
-          npx vsce package --no-dependencies --githubBranch "$RELEASE_TAG" -o "work-deck-dev-utils-${RELEASE_TAG#v}.vsix"
-          node scripts/verify-vsix.mjs "work-deck-dev-utils-${RELEASE_TAG#v}.vsix"
+          npx vsce package --no-dependencies --githubBranch "$RELEASE_TAG" -o "dev-deck-${RELEASE_TAG#v}.vsix"
+          node scripts/verify-vsix.mjs "dev-deck-${RELEASE_TAG#v}.vsix"
           mkdir release-assets
-          mv "work-deck-dev-utils-${RELEASE_TAG#v}.vsix" "release-assets/work-deck-dev-utils-${RELEASE_TAG#v}.vsix"
+          mv "dev-deck-${RELEASE_TAG#v}.vsix" "release-assets/dev-deck-${RELEASE_TAG#v}.vsix"
           cd release-assets
           sha256sum *.vsix > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
@@ -104,10 +104,10 @@ jobs:
         run: |
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             existing=$(mktemp -d)
-            gh release download "$RELEASE_TAG" -D "$existing" -p SHA256SUMS.txt -p "work-deck-dev-utils-${RELEASE_TAG#v}.vsix"
+            gh release download "$RELEASE_TAG" -D "$existing" -p SHA256SUMS.txt -p "dev-deck-${RELEASE_TAG#v}.vsix"
             (cd "$existing" && sha256sum --check SHA256SUMS.txt)
           else
-            gh release create "$RELEASE_TAG" release-assets/* --verify-tag --title "Work Deck Dev Utils ${RELEASE_TAG#v}" --notes-file "releases/${RELEASE_TAG#v}.txt"
+            gh release create "$RELEASE_TAG" release-assets/* --verify-tag --title "Dev Deck ${RELEASE_TAG#v}" --notes-file "releases/${RELEASE_TAG#v}.txt"
           fi
 
   marketplace:
@@ -119,7 +119,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     environment: marketplace
-    concurrency: work-deck-dev-utils-marketplace
+    concurrency: dev-deck-marketplace
     permissions:
       contents: read
       id-token: write
@@ -138,11 +138,11 @@ jobs:
         run: |
           version=$(node -p 'require("./package.json").version')
           node scripts/verify-release.mjs "v$version"
-          gh release download "v$version" -D release-assets -p "work-deck-dev-utils-$version.vsix" -p SHA256SUMS.txt
+          gh release download "v$version" -D release-assets -p "dev-deck-$version.vsix" -p SHA256SUMS.txt
       - name: Verify exact Marketplace package
         run: |
           version=$(node -p 'require("./package.json").version')
-          file="work-deck-dev-utils-$version.vsix"
+          file="dev-deck-$version.vsix"
           (cd release-assets && sha256sum "$file" | cmp - SHA256SUMS.txt)
           node scripts/verify-vsix.mjs "release-assets/$file"
           echo "VSIX_PATH=release-assets/$file" >> "$GITHUB_ENV"

@@ -1,13 +1,13 @@
 {
-  "name": "work-deck-dev-utils",
-  "displayName": "Work Deck Dev Utils",
+  "name": "dev-deck",
+  "displayName": "Dev Deck",
   "description": "100% offline, local-first developer utility suite for VS Code — Data Converter, Visual cURL Builder, String Tools, JWT Decoder, Base64/URL Codec, Formatter & Diff, Epoch Converter, Regex Tester, Cron Explainer, Query Params, and UUID/Hasher.",
   "version": "0.1.0",
   "publisher": "BrahmaByte",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/krsukanto/work-deck-dev-utils.git"
+    "url": "https://github.com/BrahmaByte/dev-deck.git"
   },
   "engines": {
     "vscode": "^1.95.0",
@@ -37,51 +37,51 @@
     "commands": [
       {
         "command": "devutils.open",
-        "title": "Dev Utils: Open Hub"
+        "title": "Dev Deck: Open Hub"
       },
       {
         "command": "devutils.openConverter",
-        "title": "Dev Utils: Data Converter (JSON / YAML / CSV / Markdown)"
+        "title": "Dev Deck: Data Converter (JSON / YAML / CSV / Markdown)"
       },
       {
         "command": "devutils.openCurl",
-        "title": "Dev Utils: Visual cURL Builder"
+        "title": "Dev Deck: Visual cURL Builder"
       },
       {
         "command": "devutils.openString",
-        "title": "Dev Utils: String & Text Manipulation"
+        "title": "Dev Deck: String & Text Manipulation"
       },
       {
         "command": "devutils.openJwt",
-        "title": "Dev Utils: JWT Decoder"
+        "title": "Dev Deck: JWT Decoder"
       },
       {
         "command": "devutils.openCodec",
-        "title": "Dev Utils: Base64 & URL Codec"
+        "title": "Dev Deck: Base64 & URL Codec"
       },
       {
         "command": "devutils.openDiff",
-        "title": "Dev Utils: JSON / YAML Formatter & Diff"
+        "title": "Dev Deck: JSON / YAML Formatter & Diff"
       },
       {
         "command": "devutils.openEpoch",
-        "title": "Dev Utils: Epoch / Timestamp & Timezone Converter"
+        "title": "Dev Deck: Epoch / Timestamp & Timezone Converter"
       },
       {
         "command": "devutils.openRegex",
-        "title": "Dev Utils: Regex Tester"
+        "title": "Dev Deck: Regex Tester"
       },
       {
         "command": "devutils.openCron",
-        "title": "Dev Utils: Cron Expression Explainer"
+        "title": "Dev Deck: Cron Expression Explainer"
       },
       {
         "command": "devutils.openQuery",
-        "title": "Dev Utils: URL Query Params ↔ JSON"
+        "title": "Dev Deck: URL Query Params ↔ JSON"
       },
       {
         "command": "devutils.openHash",
-        "title": "Dev Utils: UUID v4 & Hasher"
+        "title": "Dev Deck: UUID v4 & Hasher"
       }
     ]
   },

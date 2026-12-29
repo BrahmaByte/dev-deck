@@ -1,4 +1,4 @@
-Work Deck Dev Utils 0.1.0
+Dev Deck 0.1.0
 
 Initial release of the 100% offline, local-first developer utility suite for VS Code:
 - Data Converter (JSON <-> YAML -> Markdown Table / CSV with RFC 4180 & Excel formula-injection guard)

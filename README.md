@@ -1,8 +1,8 @@
-# Work Deck Dev Utils
+# Dev Deck
 
 A standalone, cross-platform, **100% offline, local-first** developer utility suite for VS Code — built by **BrahmaByte** (`Apache-2.0`). Works standalone for any VS Code user and integrates seamlessly as a companion extension launched by **Work Deck** (`BrahmaByte.devdashboardv1`).
 
-![Work Deck Dev Utils](assets/screenshots/demo.gif)
+![Dev Deck](assets/screenshots/demo.gif)
 
 ## Privacy & Security Guarantees
 
