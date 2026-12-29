@@ -1,0 +1,8 @@
+Work Deck Dev Utils 0.1.0
+
+Initial release of the 100% offline, local-first developer utility suite for VS Code:
+- Data Converter (JSON <-> YAML -> Markdown Table / CSV with RFC 4180 & Excel formula-injection guard)
+- Visual cURL Builder (Bash/Zsh POSIX single-quoted + PowerShell, never executes)
+- String & Text Tools, JWT Decoder, Base64 & URL Codec, Formatter & Diff
+- Epoch & Timezone Converter, Regex Tester, Cron Explainer, URL Query Params <-> JSON, UUID v4 & Web Crypto Hasher
+- Companion deep-linking via `devutils.open` for Work Deck (`BrahmaByte.devdashboardv1`)

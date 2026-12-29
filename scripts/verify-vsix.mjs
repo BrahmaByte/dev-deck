@@ -3,7 +3,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-const vsixName = `${pkg.name}-${pkg.version}.vsix`;
+const vsixName = process.argv[2] ?? `${pkg.name}-${pkg.version}.vsix`;
 const vsixPath = path.resolve(vsixName);
 
 if (!fs.existsSync(vsixPath)) {
