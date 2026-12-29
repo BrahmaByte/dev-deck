@@ -7,7 +7,7 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/BrahmaByte/work-deck-dev-utils.git"
+    "url": "https://github.com/krsukanto/work-deck-dev-utils.git"
   },
   "engines": {
     "vscode": "^1.95.0",
@@ -92,7 +92,7 @@
     "format": "prettier --write \"src/**/*.{ts,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" esbuild.mjs",
     "format:check": "prettier --check \"src/**/*.{ts,css}\" \"tests/**/*.mjs\" \"scripts/**/*.mjs\" esbuild.mjs",
     "test": "npm run build && node --test tests/unit/*.test.mjs",
-    "test:visual": "python3 tests/visual/check.py",
+    "test:visual": "node -e \"const {execFileSync}=require('node:child_process'),fs=require('node:fs');const py=fs.existsSync('.venv/bin/python')?'.venv/bin/python':fs.existsSync('.venv/Scripts/python.exe')?'.venv/Scripts/python.exe':'python3';execFileSync(py,['tests/visual/check.py'],{stdio:'inherit'});\"",
     "package": "vsce package --no-dependencies",
     "verify:vsix": "node scripts/verify-vsix.mjs",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test"

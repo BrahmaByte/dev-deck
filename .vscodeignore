@@ -1,6 +1,8 @@
 .git/**
 .github/**
 .vscode/**
+.venv/**
+.python-version
 src/**
 tests/**
 scripts/**
